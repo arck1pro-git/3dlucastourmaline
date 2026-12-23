@@ -1,0 +1,30 @@
+{
+ "whatsapp": "",
+ "statusDeExemplo": true,
+ "status": {
+  "703": "vendida",
+  "801": "vendida",
+  "904": "reservada",
+  "1005": "vendida",
+  "1106": "vendida",
+  "1203": "reservada",
+  "1307": "vendida",
+  "1402": "reservada",
+  "1503": "vendida",
+  "1604": "vendida",
+  "1701": "reservada",
+  "1806": "vendida",
+  "1905": "vendida",
+  "2003": "vendida",
+  "2106": "reservada",
+  "2202": "vendida",
+  "2304": "reservada",
+  "2403": "vendida",
+  "2506": "vendida",
+  "2701": "vendida",
+  "2806": "reservada",
+  "2903": "vendida",
+  "3003": "vendida",
+  "3006": "vendida"
+ }
+}

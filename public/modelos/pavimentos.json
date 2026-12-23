@@ -1,0 +1,258 @@
+{
+ "fonte": "troca/rhana/ifc/predio-pavimentos.json de 2026-11-13T01:23:40.496Z",
+ "eixos": {
+  "dx": 46.562,
+  "dy": 0.29,
+  "dz": -47.182
+ },
+ "niveis": [
+  {
+   "id": "terreo-g1",
+   "classe": "terreo",
+   "numero": 0,
+   "base": 0.25,
+   "altura": 3.42,
+   "glb": "modelos/pav_terreo_g1.glb"
+  },
+  {
+   "id": "g2",
+   "classe": "garagem",
+   "numero": 2,
+   "base": 3.67,
+   "altura": 2.975,
+   "glb": "modelos/pav_g2.glb"
+  },
+  {
+   "id": "g3",
+   "classe": "garagem",
+   "numero": 3,
+   "base": 6.645,
+   "altura": 2.975,
+   "glb": "modelos/pav_g3.glb"
+  },
+  {
+   "id": "g4",
+   "classe": "garagem",
+   "numero": 4,
+   "base": 9.62,
+   "altura": 2.975,
+   "glb": "modelos/pav_g4.glb"
+  },
+  {
+   "id": "g5",
+   "classe": "garagem",
+   "numero": 5,
+   "base": 12.595,
+   "altura": 3.6,
+   "glb": "modelos/pav_g5.glb"
+  },
+  {
+   "id": "homeclub06",
+   "classe": "homeclub",
+   "numero": 6,
+   "base": 16.195,
+   "altura": 3.6,
+   "glb": "modelos/ifc_homeclub06.glb"
+  },
+  {
+   "id": "pav07",
+   "classe": "tipo",
+   "numero": 7,
+   "base": 19.795,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav08",
+   "classe": "tipo",
+   "numero": 8,
+   "base": 23.035,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav09",
+   "classe": "tipo",
+   "numero": 9,
+   "base": 26.275,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav10",
+   "classe": "tipo",
+   "numero": 10,
+   "base": 29.515,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav11",
+   "classe": "tipo",
+   "numero": 11,
+   "base": 32.755,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav12",
+   "classe": "tipo",
+   "numero": 12,
+   "base": 35.995,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav13",
+   "classe": "tipo",
+   "numero": 13,
+   "base": 39.235,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav14",
+   "classe": "tipo",
+   "numero": 14,
+   "base": 42.475,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav15",
+   "classe": "tipo",
+   "numero": 15,
+   "base": 45.715,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo09.glb"
+  },
+  {
+   "id": "pav16",
+   "classe": "tipo",
+   "numero": 16,
+   "base": 48.955,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav17",
+   "classe": "tipo",
+   "numero": 17,
+   "base": 52.195,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav18",
+   "classe": "tipo",
+   "numero": 18,
+   "base": 55.435,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo09.glb"
+  },
+  {
+   "id": "pav19",
+   "classe": "tipo",
+   "numero": 19,
+   "base": 58.675,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav20",
+   "classe": "tipo",
+   "numero": 20,
+   "base": 61.915,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav21",
+   "classe": "tipo",
+   "numero": 21,
+   "base": 65.155,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo09.glb"
+  },
+  {
+   "id": "pav22",
+   "classe": "tipo",
+   "numero": 22,
+   "base": 68.395,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav23",
+   "classe": "tipo",
+   "numero": 23,
+   "base": 71.635,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav24",
+   "classe": "tipo",
+   "numero": 24,
+   "base": 74.875,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo09.glb"
+  },
+  {
+   "id": "pav25",
+   "classe": "tipo",
+   "numero": 25,
+   "base": 78.115,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav26",
+   "classe": "tipo",
+   "numero": 26,
+   "base": 81.355,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav27",
+   "classe": "tipo",
+   "numero": 27,
+   "base": 84.595,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo09.glb"
+  },
+  {
+   "id": "pav28",
+   "classe": "tipo",
+   "numero": 28,
+   "base": 87.835,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav29",
+   "classe": "tipo",
+   "numero": 29,
+   "base": 91.075,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo02.glb"
+  },
+  {
+   "id": "pav30",
+   "classe": "tipo",
+   "numero": 30,
+   "base": 94.315,
+   "altura": 3.24,
+   "glb": "modelos/ifc_tipo09.glb"
+  },
+  {
+   "id": "rooftop31",
+   "classe": "rooftop",
+   "numero": 31,
+   "base": 97.555,
+   "altura": 3.6,
+   "glb": "modelos/ifc_rooftop31.glb"
+  }
+ ]
+}

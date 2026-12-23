@@ -1,0 +1,6 @@
+node_modules
+dist
+saida
+
+# backups automaticos do Blender
+*.blend1

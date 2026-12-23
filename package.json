@@ -1,0 +1,29 @@
+{
+  "name": "tourmaline-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tourmaline Tower em 3D no navegador: modelo montado no Blender a partir da maquete do Codex",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "fonte": "node ferramentas/descomprimir.mjs",
+    "blender": "node ferramentas/rodar_blender.mjs",
+    "vizinhanca": "node ferramentas/entorno200.mjs && node ferramentas/entorno1km.mjs && node ferramentas/ruas.mjs && node ferramentas/carros_rua.mjs && node ferramentas/plantar.mjs && node ferramentas/rodar_blender.mjs montar_vizinhanca && node ferramentas/fotos_drone.mjs && node ferramentas/otimizar.mjs bairro && node ferramentas/carros.mjs",
+    "otimizar": "node ferramentas/otimizar.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.2.0",
+    "@gltf-transform/extensions": "^4.2.0",
+    "@gltf-transform/functions": "^4.2.0",
+    "meshoptimizer": "^0.22.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.3.8"
+  }
+}

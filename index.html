@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tourmaline Tower em 3D</title><meta name="theme-color" content="#1b241d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b241d'/><path d='M11 6h10v20H11z' fill='%23d9b77c'/></svg>">
+<link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+<canvas id="cena" tabindex="0" aria-label="Maquete 3D do Tourmaline Tower"></canvas>
+<div id="rotulos" aria-hidden="true"></div>
+<header><strong>Tourmaline Tower</strong><span>Porto Belo, Santa Catarina</span></header>
+<aside id="painel"></aside>
+<article id="ficha" hidden></article>
+<nav id="modos" aria-label="Modos da maquete">
+  <button data-modo="predio" aria-pressed="true">Prédio</button><button data-modo="sol">Sol</button>
+  <button data-modo="andares">Andares</button><button data-modo="unidades">Unidades</button>
+</nav>
+<div id="vista" hidden><div id="salas"></div><p></p><button class="sair">Voltar à maquete</button></div>
+<div id="carga"><strong>Tourmaline Tower</strong><i><b></b></i><span>Carregando o prédio</span></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
