@@ -2,8 +2,12 @@
 import * as THREE from 'three';
 import { aliviar, repartir } from './leve.js';
 
-export async function estacionar(leitor, base, cena) {
-  const [g, lista] = await Promise.all([leitor.loadAsync(`${base}modelos/carros.glb`), fetch(`${base}modelos/carros.json`).then((r) => r.json())]);
+export async function estacionar(leitor, base, cena, recuarAcessos = false) {
+  const [g, todos] = await Promise.all([leitor.loadAsync(`${base}modelos/carros.glb`), fetch(`${base}modelos/carros.json`).then((r) => r.json())]);
+  // Dois veículos da foto ocupam os acessos. Filtrar também as sombras só para a R30.
+  const lista = recuarAcessos ? todos.filter(([n,x,,z]) => !(
+    (n === 'seda_prata' && x === -11.96 && z === -3.69) ||
+    (n === 'cross_branco' && x === -9.03 && z === -8.49))) : todos;
   await aliviar(`${base}modelos/carros.lod`, g.scene);
   g.scene.updateMatrixWorld(true); const grupo = new THREE.Group(); grupo.name = 'carros';
   const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), m = new THREE.Matrix4(), cor = new THREE.Color();

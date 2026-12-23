@@ -1,3 +1,5 @@
+import { ajustarEncontro } from './encontro.js';
+import { anterior, detalhe, arquivo, vistaInicial, carregarEdificio, materiaisEdificio } from './torreR30.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -79,7 +81,7 @@ const nivelDe = (a) => niveis.find((n) => n.numero === a), nivel = () => nivelDe
 const leitor = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), prog = {};
 let passou = 0; const andamento = (v) => { v = passou = Math.max(passou, v); $('#carga .espera b').style.transform = `scaleX(${v / 100})`; $('#carga .espera output').textContent = Math.round(v) + '%'; };
 const carregar = (n) => baixar(`${BASE}modelos/${n}.glb`, (lidos) => {
-  prog[n] = lidos; andamento(Math.min(90, ((prog.torre || 0) + (prog.bairro || 0)) / 3.72e5));                       // os 10% finais sao a montagem da cena
+  prog[n] = lidos; andamento(Math.min(90, ((prog[arquivo] || prog.torre || 0) + (prog.bairro || 0)) / (anterior ? 3.72e5 : detalhe ? 5.9e5 : 4.95e5)));                       // os 10% finais sao a montagem da cena
 }).then((b) => leitor.parseAsync(b, '')).then((g) => g.scene);
 const comLeve = (n) => carregar(n).then((g) => aliviar(`${BASE}modelos/${n}.lod`, g));
 // o que entra na cena fica parado: a posicao e calculada uma vez so
@@ -139,17 +141,22 @@ function entrar() {
 }
 async function iniciar() {
   try {
-    const [t, b, s, p, , w] = await Promise.all([comLeve('torre'), comLeve('bairro'), json('dados/site.json'), json('modelos/pavimentos.json'), carregarFotos(BASE, celular.matches, renderer), criarMar(BASE, ceu.material.uniforms, luz, cena.fog)]);
+    const [t, b, s, p, , w] = await Promise.all([carregarEdificio(carregar, comLeve), comLeve('bairro'), json('dados/site.json'), json('modelos/pavimentos.json'), carregarFotos(BASE, celular.matches, renderer), criarMar(BASE, ceu.material.uniforms, luz, cena.fog)]);
     mar = w; mar.o.renderOrder = 4; cena.add(mar.o);
     dados = s; niveis = p.niveis.filter((n) => n.classe === 'tipo').map((n) => ({ ...n, y: n.base + p.eixos.dy }));
+    if (t.userData.revisao === 'R30') {
+      ajustarEncontro(b, t.getObjectByName('Encontro do passeio'));
+    }
     torre = preparar(t); predio.add(torre); cena.add(preparar(b));
     torre.traverse((o) => { if (o.isMesh) { o.material.clippingPlanes = [plano]; o.material.clipShadows = true; o.castShadow = o.material.name !== 'vidro_guarda'; } });
+    materiaisEdificio(torre, noite, janelas);
     const arrumar = (b) => b.traverse((o) => {
       if (!o.isMesh) return; const m = o.material;
       if (/^regiao|^chao|casa_vidro/.test(m.name + o.name)) o.castShadow = false;
       if (m.name === 'chao') { m.transparent = true; m.forceSinglePass = true; m.depthWrite = true; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -2; }
     }); arrumar(b);
-    [verde] = await Promise.all([plantar(leitor, BASE, cena, celular.matches), estacionar(leitor, BASE, cena)]); cena.updateMatrixWorld(true); vigiar(torre); vigiar(b); soltar(torre); soltar(b); mar.marcar(cena); aplicarSol(); modo('predio', true);
+    [verde] = await Promise.all([plantar(leitor, BASE, cena, celular.matches), estacionar(leitor, BASE, cena, t.userData.revisao === 'R30')]); cena.updateMatrixWorld(true); vigiar(torre); vigiar(b); soltar(torre); soltar(b); mar.marcar(cena); aplicarSol(); modo('predio', true);
+    if (vistaInicial && FOTOS.some(f => f[0] === vistaInicial)) angulo(vistaInicial, true);
     await enviar(renderer, texturasDe(cena)); await renderer.compileAsync(cena, camera); sentir(); pronto = true; pedir(); entrar();            // so mostra com tudo compilado: a primeira volta ja sai lisa
     comLeve('bairro_longe').then(async (l) => {
       preparar(l); arrumar(l); await enviar(renderer, texturasDe(l)); await renderer.compileAsync(l, camera, cena); const partes = []; l.traverse((o) => { if (o.isMesh) { partes.push(o); o.visible = false; } }); assentar(l);
@@ -185,7 +192,7 @@ function aplicarSol() {
   luz.intensity = lua ? 0.9 : 3.6 * suave(g, -1.5, 12);
   cena.fog.color.copy(u.baixo.value); renderer.toneMappingExposure = 1.12 + (1 - dia) * 0.45; rebatida.intensity = 0.12 + 0.55 * dia;
   NOITE.value = 1 - suave(g, -5, 6);
-  noite.forEach(([m, i]) => { m.emissiveIntensity = i * (1 - suave(g, -4, 5)); });
+  noite.forEach(([m, i, base = 0]) => { m.emissiveIntensity = base + (i - base) * (1 - suave(g, -4, 5)); });
   chaoCeu.material.color.set(0x6f7563).multiplyScalar(0.05 + 0.75 * dia);
   mar?.sol(); cenaCeu.add(ceu, chaoCeu); const novo = pmrem.fromScene(cenaCeu, 0, 1, 20000); cena.add(ceu);
   ambiente?.dispose(); ambiente = novo; cena.environment = novo.texture; cena.environmentIntensity = 0.55 + 1.6 * (1 - dia);
@@ -277,16 +284,16 @@ const ANGULOS = [['O prédio', [
   ['serra', 'Serra', [0, 118, -350], [0, 52, 0], 15.5], ['cidade', 'Cidade', [-300, 128, -70], [0, 48, 0], 9], ['baia', 'Baía', [250, 135, 160], [0, 52, 0], 10],
   ['topo', 'Topo e mar', [-85, 116, -62], [6, 92, 0], 14], ['tarde', 'Fim de tarde', [84, 117, 78], [0, 95, 0], '7']]],
 ['A vista de cima', [
-  ['rooftop', 'Rooftop', [-13.6, 106.6, -5.4], [0.5, 101.2, -14], 10.5, 60], ['piscina', 'Piscina', [-9, 101.2, -8.5], [6, 100.2, -10.5], '14', 58], ['mar', 'Mar', [0, 103, -17.5], [420, 20, -420], 10, 50],
+  ['rooftop', 'Rooftop', [-13.6, 106.6, -5.4], [0.5, 101.2, -14], 10.5, 60], ['piscina', 'Piscina', [-10, 102.4, -10], [6, 98.8, -11.2], '14', 60], ['mar', 'Mar', [0, 103, -17.5], [420, 20, -420], 10, 50],
   ['praia', 'Praia e centro', [0, 80, -19], [20, 34, -500], '12', 50], ['vale', 'Vale e serra', [-19, 80, 0], [-600, 20, 40], 16, 50]]],
 ['Visto do bairro', [
   ['rio', 'Do rio', [-300, -2, -150], [0, 45, 0], 16, 36, 1], ['praia_dia', 'Beira-mar', [-560, 26, -650], [-880, -14, -1010], 16, 46, 1], ['orla', 'Da orla', [-391, -13.5, -596], [0, 34, 0], 16, 26, 1], ['alto', 'Orla do alto', [-560, 70, -760], [-30, 20, -60], 10, 36, 1]]]];
 const GUARDADOS = ['Visto do bairro'];                              // vistas fora do ar por enquanto: tirar daqui para voltarem
 const FOTOS = ANGULOS.flatMap((g) => g[1]);
 function horaDe(l) { if (typeof l === 'number') return l; let h = 12; while (h < 21 && sol(E.dia, h).alt * 180 / Math.PI > +l) h += 0.05; return h; }
-function angulo(id) {
+function angulo(id, ja = false) {
   const [, , p, a, l, lente = 36, mundo] = FOTOS.find((f) => f[0] === id), k = celular.matches && lente < 45 ? 1.35 : 1, ir = mundo ? (...v) => new V3(...v) : loc, A = ir(...a), h = horaDe(id === 'noite' ? l : FIM);
-  if (Math.abs(E.hora - h) > 0.01) { E.hora = h; aplicarSol(); } E.angulo = id; E.orbita = false; voar(ir(...p).sub(A).multiplyScalar(k).add(A), A, false, lente); marcar();
+  if (Math.abs(E.hora - h) > 0.01) { E.hora = h; aplicarSol(); } E.angulo = id; E.orbita = false; voar(ir(...p).sub(A).multiplyScalar(k).add(A), A, ja, lente); marcar();
 }
 const marcar = () => { $('#painel [data-girar]')?.setAttribute('aria-pressed', !!E.orbita); document.querySelectorAll('#painel [data-foto]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.foto === E.angulo)); };
 
@@ -302,7 +309,7 @@ function montar() {
   if (E.modo === 'andares' && modelos.tipo) {
     const aberto = E.abrir > 0.02 && !planta, faixa = aberto ? niveis.filter((n) => n.numero >= E.andar && n.numero < E.andar + 5) : [nivel()];
     faixa.forEach((n, i) => { const g = andarDe(n); g.visible = true; g.traverse((o) => { if (o.isMesh) o.castShadow = !aberto; }); g.position.y = n.y + (aberto ? i * E.abrir * 5 : 0); });
-    plano.constant = nivel().y + (aberto ? -0.35 : 1.5);
+    plano.constant = nivel().y + (aberto ? -0.35 : torre.userData.revisao === 'R30' ? -0.05 : 1.5);
   }
   destacar(); sombra();
 }
