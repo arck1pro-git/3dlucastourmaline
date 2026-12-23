@@ -2,6 +2,7 @@
 // linhas de arrebentacao que caminham para a praia e areia molhada. A distancia ate a praia vem de ferramentas/costa.mjs.
 import * as THREE from 'three';
 import { RUIDO } from './realismo.js';
+import { textura } from './rede.js';
 export const COTA = -19.38;
 
 // inclinacao das ondas numa textura que se repete sem emenda; o canal B guarda o quadrado, para o brilho continuar certo de longe
@@ -16,7 +17,7 @@ function ondas(N = 256) {
   const t = new THREE.DataTexture(d, N, N); Object.assign(t, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true }); return t;
 }
 export async function criarMar(base, ceu, luz, nevoa) {
-  const costa = await new THREE.TextureLoader().loadAsync(`${base}drone/costa.webp`); costa.flipY = false; costa.colorSpace = THREE.NoColorSpace; costa.generateMipmaps = false; costa.minFilter = THREE.LinearFilter;
+  const costa = await textura(`${base}drone/costa.webp`); costa.flipY = false; costa.colorSpace = THREE.NoColorSpace; costa.generateMipmaps = false; costa.minFilter = THREE.LinearFilter;
   const u = { tOnda: { value: ondas() }, tCosta: { value: costa }, tempo: { value: 0 }, alto: ceu.alto, baixo: ceu.baixo, brilho: ceu.brilho, solar: ceu.sol, luzDir: { value: new THREE.Vector3() }, luzCor: { value: new THREE.Color() }, nevoa: { value: nevoa.color } };
   const m = new THREE.ShaderMaterial({
     uniforms: u, fog: false,

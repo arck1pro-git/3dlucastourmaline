@@ -1,1 +1,229 @@
-{"01_banho":{"titulo":"Banheiro da suíte","az":205,"alt":-20},"01_sala":{"titulo":"Sala e cozinha","az":62},"01_suite1":{"titulo":"Suíte 1","az":230},"01_suite2":{"titulo":"Suíte 2","az":96},"01_varanda":{"titulo":"Varanda","az":53},"02_banho":{"titulo":"Banheiro","az":38,"alt":-20},"02_sala":{"titulo":"Sala e cozinha","az":208},"02_suite":{"titulo":"Suíte","az":207},"02_varanda":{"titulo":"Varanda","az":167},"03_banho":{"titulo":"Banheiro","az":200,"alt":-14},"03_cozinha":{"titulo":"Cozinha e jantar","az":320},"03_sala":{"titulo":"Sala","az":300},"03_suite1":{"titulo":"Suíte 1","az":235},"03_suite2":{"titulo":"Suíte 2","az":184},"03_varanda":{"titulo":"Varanda","az":261},"04_banho":{"titulo":"Banheiro","az":48,"alt":-20},"04_cozinha":{"titulo":"Cozinha","az":170},"04_studio":{"titulo":"Studio","az":293},"04_varanda":{"titulo":"Varanda","az":328},"05_banho":{"titulo":"Banheiro","az":205,"alt":-20},"05_cozinha":{"titulo":"Cozinha","az":70},"05_studio":{"titulo":"Studio","az":289},"05_varanda":{"titulo":"Varanda com banheira","az":259},"06_banho":{"titulo":"Banheiro","az":40,"alt":-14},"06_cozinha":{"titulo":"Cozinha e jantar","az":280},"06_sala":{"titulo":"Sala","az":299},"06_suite1":{"titulo":"Suíte 1","az":5},"06_suite2":{"titulo":"Suíte 2","az":56},"06_varanda":{"titulo":"Varanda","az":339},"07_banho":{"titulo":"Banheiro","az":205,"alt":-20},"07_sala":{"titulo":"Sala e cozinha","az":37},"07_suite":{"titulo":"Suíte","az":28},"07_varanda":{"titulo":"Varanda","az":334},"d03_banho":{"titulo":"Banheiro da master","az":88,"alt":-14},"d03_cozinha":{"titulo":"Cozinha e jantar","az":144},"d03_master":{"titulo":"Suíte master","az":205,"alt":-8},"d03_sala":{"titulo":"Sala","az":295},"d03_suite1":{"titulo":"Suíte 1","az":220},"d03_suite2":{"titulo":"Suíte 2","az":183},"d03_varanda":{"titulo":"Varanda","az":332},"d06_banho":{"titulo":"Banheiro da master","az":215,"alt":-20},"d06_cozinha":{"titulo":"Cozinha e jantar","az":96},"d06_master":{"titulo":"Suíte master","az":33},"d06_sala":{"titulo":"Sala","az":302},"d06_suite1":{"titulo":"Suíte 1","az":54},"d06_suite2":{"titulo":"Suíte 2","az":22},"d06_varanda":{"titulo":"Varanda","az":268}}
+{
+ "01_banho": {
+  "titulo": "Banheiro da suíte",
+  "az": 205,
+  "alt": -20
+ },
+ "01_sala": {
+  "titulo": "Sala e cozinha",
+  "az": 62,
+  "pronto": true
+ },
+ "01_suite1": {
+  "titulo": "Suíte 1",
+  "az": 230
+ },
+ "01_suite2": {
+  "titulo": "Suíte 2",
+  "az": 96,
+  "pronto": true
+ },
+ "01_varanda": {
+  "titulo": "Varanda",
+  "az": 62,
+  "pronto": true,
+  "alt": -15
+ },
+ "02_banho": {
+  "titulo": "Banheiro",
+  "az": 38,
+  "alt": -20
+ },
+ "02_sala": {
+  "titulo": "Sala e cozinha",
+  "az": 208,
+  "pronto": true
+ },
+ "02_suite": {
+  "titulo": "Suíte",
+  "az": 207,
+  "pronto": true
+ },
+ "02_varanda": {
+  "titulo": "Varanda",
+  "az": 160,
+  "pronto": true,
+  "alt": -15
+ },
+ "03_banho": {
+  "titulo": "Banheiro",
+  "az": 200,
+  "alt": -14
+ },
+ "03_cozinha": {
+  "titulo": "Cozinha e jantar",
+  "az": 320,
+  "pronto": true
+ },
+ "03_sala": {
+  "titulo": "Sala",
+  "az": 300,
+  "pronto": true
+ },
+ "03_suite1": {
+  "titulo": "Suíte 1",
+  "az": 235
+ },
+ "03_suite2": {
+  "titulo": "Suíte 2",
+  "az": 184
+ },
+ "03_varanda": {
+  "titulo": "Varanda",
+  "az": 258,
+  "pronto": true,
+  "alt": -15
+ },
+ "04_banho": {
+  "titulo": "Banheiro",
+  "az": 48,
+  "alt": -20
+ },
+ "04_cozinha": {
+  "titulo": "Cozinha",
+  "az": 170
+ },
+ "04_studio": {
+  "titulo": "Studio",
+  "az": 293,
+  "pronto": true
+ },
+ "04_varanda": {
+  "titulo": "Varanda",
+  "az": 335,
+  "pronto": true,
+  "alt": -15
+ },
+ "05_banho": {
+  "titulo": "Banheiro",
+  "az": 205,
+  "alt": -20
+ },
+ "05_cozinha": {
+  "titulo": "Cozinha",
+  "az": 70
+ },
+ "05_studio": {
+  "titulo": "Studio",
+  "az": 289,
+  "pronto": true
+ },
+ "05_varanda": {
+  "titulo": "Varanda com banheira",
+  "az": 259,
+  "pronto": true
+ },
+ "06_banho": {
+  "titulo": "Banheiro",
+  "az": 40,
+  "alt": -14
+ },
+ "06_cozinha": {
+  "titulo": "Cozinha e jantar",
+  "az": 280,
+  "pronto": true
+ },
+ "06_sala": {
+  "titulo": "Sala",
+  "az": 299,
+  "pronto": true
+ },
+ "06_suite1": {
+  "titulo": "Suíte 1",
+  "az": 5,
+  "pronto": true
+ },
+ "06_suite2": {
+  "titulo": "Suíte 2",
+  "az": 56
+ },
+ "06_varanda": {
+  "titulo": "Varanda",
+  "az": 342,
+  "pronto": true,
+  "alt": -15
+ },
+ "07_banho": {
+  "titulo": "Banheiro",
+  "az": 205,
+  "alt": -20
+ },
+ "07_sala": {
+  "titulo": "Sala e cozinha",
+  "az": 37,
+  "pronto": true
+ },
+ "07_suite": {
+  "titulo": "Suíte",
+  "az": 28
+ },
+ "07_varanda": {
+  "titulo": "Varanda",
+  "az": 338,
+  "pronto": true,
+  "alt": -15
+ },
+ "d03_banho": {
+  "titulo": "Banheiro da master",
+  "az": 88,
+  "alt": -14
+ },
+ "d03_cozinha": {
+  "titulo": "Cozinha e jantar",
+  "az": 144
+ },
+ "d03_master": {
+  "titulo": "Suíte master",
+  "az": 205,
+  "alt": -8
+ },
+ "d03_sala": {
+  "titulo": "Sala",
+  "az": 295
+ },
+ "d03_suite1": {
+  "titulo": "Suíte 1",
+  "az": 220
+ },
+ "d03_suite2": {
+  "titulo": "Suíte 2",
+  "az": 183
+ },
+ "d03_varanda": {
+  "titulo": "Varanda",
+  "az": 332,
+  "pronto": true,
+  "alt": -15
+ },
+ "d06_banho": {
+  "titulo": "Banheiro da master",
+  "az": 215,
+  "alt": -20
+ },
+ "d06_cozinha": {
+  "titulo": "Cozinha e jantar",
+  "az": 96
+ },
+ "d06_master": {
+  "titulo": "Suíte master",
+  "az": 33
+ },
+ "d06_sala": {
+  "titulo": "Sala",
+  "az": 302
+ },
+ "d06_suite1": {
+  "titulo": "Suíte 1",
+  "az": 54
+ },
+ "d06_suite2": {
+  "titulo": "Suíte 2",
+  "az": 22
+ },
+ "d06_varanda": {
+  "titulo": "Varanda",
+  "az": 268,
+  "pronto": true,
+  "alt": -15
+ }
+}

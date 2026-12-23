@@ -1,6 +1,7 @@
 // Realismo do bairro: a foto do drone vista de cima da a cor de telhados, terreno e mata; paredes, telhas, madeira, tijolo, concreto
 // e pisos usam texturas de acabamento em escala real (ferramentas/texturas.mjs), projetadas pela direcao de cada face.
 import * as THREE from 'three';
+import { textura, guardar, enviar } from './rede.js';
 
 const U = { fPerto: { value: null }, fLargo: { value: null }, fSombra: { value: null }, fSombraL: { value: null }, fRuas: { value: null }, tVia: { value: null }, tCor: { value: null }, tRelevo: { value: null } };
 function pilha(img, srgb, aniso, CAMADAS = 8) {
@@ -10,10 +11,12 @@ function pilha(img, srgb, aniso, CAMADAS = 8) {
   t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; return t;                    // ja esta na placa de video, libera a memoria
 }
 export async function carregarFotos(base, leve, renderer) {
-  const l = new THREE.TextureLoader(), s = leve ? '_m' : '', an = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const nomes = ['perto' + s, 'largo' + s, 'sombra', 'sombra_larga', 'acab_cor' + s, 'acab_relevo' + s, 'ruas' + s, 'via' + s], t = await Promise.all(nomes.map((n) => l.loadAsync(`${base}drone/${n}.webp`)));
-  t.slice(0, 4).forEach((x, i) => { x.flipY = false; x.colorSpace = i < 2 ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.anisotropy = an; });
-  [U.fPerto.value, U.fLargo.value, U.fSombra.value, U.fSombraL.value] = t; Object.assign(t[6], { flipY: false, colorSpace: THREE.NoColorSpace, anisotropy: an }); U.fRuas.value = t[6]; U.tVia.value = pilha(t[7].image, true, an, 3); U.tCor.value = pilha(t[4].image, true, an); U.tRelevo.value = pilha(t[5].image, false, an);
+  const s = leve ? '_m' : '', an = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const nomes = ['perto' + s, 'largo' + s, 'sombra', 'sombra_larga', 'acab_cor' + s, 'acab_relevo' + s, 'ruas' + s, 'via' + s], arq = nomes.map((n) => guardar(`${base}drone/${n}.webp`)), t = []; await Promise.all(arq);
+  for (let i = 0; i < nomes.length; i++) {                                                     // abre e envia uma de cada vez: sao as maiores imagens do site
+    const x = t[i] = await textura(await arq[i]); x.colorSpace = i < 2 ? THREE.SRGBColorSpace : THREE.NoColorSpace; x.anisotropy = an; if (i < 4 || i === 6) await enviar(renderer, [x]);
+  }
+  [U.fPerto.value, U.fLargo.value, U.fSombra.value, U.fSombraL.value] = t; U.fRuas.value = t[6]; U.tVia.value = pilha(t[7].image, true, an, 3); U.tCor.value = pilha(t[4].image, true, an); U.tRelevo.value = pilha(t[5].image, false, an); for (const i of [4, 5, 7]) t[i].image.close();
 }
 // posicoes das fotos no terreno: perto = 660 m em volta do lote; largo = 1950 m
 export const FOTO = /* glsl */`
@@ -21,6 +24,13 @@ uniform sampler2D fPerto, fLargo;
 vec4 fotoDrone(vec2 p, float nivel){
   vec4 a=texture2D(fLargo,(p+vec2(1060.,1305.))/1950.,nivel); vec2 q=(p+330.)/660.;
   vec4 b=texture2D(fPerto,q,nivel); float d=max(abs(q.x-.5),abs(q.y-.5));
+  return mix(a,b,b.a*(1.-smoothstep(.44,.485,d)));
+}`;
+// a mesma foto com o tamanho do pixel dado de fora: pode ficar dentro de um "if", so para quem precisa dela
+const FOTO_G = /* glsl */`
+vec4 fotoDroneG(vec2 p, vec2 dx, vec2 dy){
+  vec4 a=textureGrad(fLargo,(p+vec2(1060.,1305.))/1950.,dx/1950.,dy/1950.); vec2 q=(p+330.)/660.;
+  vec4 b=textureGrad(fPerto,q,dx/660.,dy/660.); float d=max(abs(q.x-.5),abs(q.y-.5));
   return mix(a,b,b.a*(1.-smoothstep(.44,.485,d)));
 }`;
 export const RUIDO = /* glsl */`
@@ -35,8 +45,9 @@ const CASA = /* glsl */`#include <color_fragment>
     else { vec2 q=length(nM.xz)>.05?normalize(nM.xz):vec2(.857,.515); B=vec3(-q.x,0.,-q.y); T=vec3(-q.y,0.,q.x); }
     vec2 uvF=vec2(dot(vMundo,T),abs(nM.y)<.5?vMundo.y:dot(vMundo,B)/max(abs(nM.y),.5));
     float casa=h3(vec3(floor(pig*97.)+3.)); int cam=0; float esc=3.; float forca=1.;
-    vec4 fo=fotoDrone(p2,0.); vec3 fb=fotoDrone(p2,3.).rgb; float lf=dot(fo.rgb,vec3(.3,.6,.1)), lb=max(dot(fb,vec3(.3,.6,.1)),.004);
+    vec2 dx2=dFdx(p2), dy2=dFdy(p2);
     if(ac==1){                                                                                   // telhado: a foto diz a cor e o tipo de telha
+      vec4 fo=fotoDroneG(p2,dx2,dy2); vec3 fb=fotoDroneG(p2,dx2*8.,dy2*8.).rgb; float lb=max(dot(fb,vec3(.3,.6,.1)),.004);
       float verde=smoothstep(.0,.03,fb.g-max(fb.r,fb.b)*1.05), escuro=1.-smoothstep(.012,.045,lb), usa=fo.a*(1.-.9*verde)*(1.-.8*escuro);
       vec3 real=mix(fb,fo.rgb,.62+.2*(1.-perto)); real*=1.36; real=mix(vec3(dot(real,vec3(.3,.6,.1))),real,1.1); pig=mix(pig,min(real,vec3(.74)),usa);
       float verm=pig.r/max(pig.b,.01); bool inclina=abs(nM.y)<.992&&length(nM.xz)>.08;
@@ -52,8 +63,8 @@ const CASA = /* glsl */`#include <color_fragment>
       relevo=texture(tRelevo,uvw).xyz*2.-1.; relevo.xy*=forca*(cam==2?.9:cam==3?.8:1.25)*(1.-smoothstep(90.,300.,longe)); rugoso=cam==2?.86:cam==3?.8:.92;
     } else if(ac==9) rugoso=.42;
     if(ac==0||ac==6){                                                                             // parede vivida: escorrido de chuva, barrado de terra, desbotado
-      float g=ruido(vMundo*vec3(1.3,.35,1.3)), g2=ruido(vMundo*vec3(6.,.5,6.)), gg=ruido(vMundo*.21+casa*9.), idade=.35+.65*casa, nit=1.-smoothstep(260.,700.,longe);
-      pig*=1.-idade*nit*(smoothstep(.62,.97,g2)*.13+smoothstep(.55,.97,g)*.08); pig=mix(pig,pig*vec3(.84,.81,.74),smoothstep(.45,.9,gg)*.35*idade);
+      float gg=ruido(vMundo*.21+casa*9.), idade=.35+.65*casa, nit=1.-smoothstep(260.,700.,longe);
+      if(nit>0.){ float g=ruido(vMundo*vec3(1.3,.35,1.3)), g2=ruido(vMundo*vec3(6.,.5,6.)); pig*=1.-idade*nit*(smoothstep(.62,.97,g2)*.13+smoothstep(.55,.97,g)*.08); } pig=mix(pig,pig*vec3(.84,.81,.74),smoothstep(.45,.9,gg)*.35*idade);
       pig=mix(pig,pig*vec3(.62,.55,.46),(1.-smoothstep(.2,.8,ao))*.3);
     }
     if(ac==8) pig*=.75+.5*ruido(vMundo*4.);
@@ -70,11 +81,12 @@ const CASA = /* glsl */`#include <color_fragment>
 // ruas ate 1 km no mesmo padrao das que ja vinham pintadas perto da torre (mesmas texturas, conta e angulo de ferramentas/pintar_chao.mjs), a partir do mapa de ferramentas/ruas.mjs
 const RUAS = /* glsl */`
 uniform sampler2D fRuas; uniform sampler2DArray tVia;
-vec3 via(vec2 p, float k){ vec3 c=texture(tVia,vec3(p,k)).rgb; return pow(c,vec3(2.2)); }
+vec3 via(vec2 p, float k, vec2 dx, vec2 dy){ vec3 c=textureGrad(tVia,vec3(p,k),dx,dy).rgb; return pow(c,vec3(2.2)); }                  // com o tamanho do pixel dado, o "return" abaixo pula mesmo a conta onde nao ha rua
 vec3 ruas(vec3 base, vec3 foto){
   vec2 p=vMundo.xz, q=(p+1024.)/2048.; if(abs(q.x-.5)>.499||abs(q.y-.5)>.499) return base;
-  vec3 r=texture2D(fRuas,q).rgb; float e=(r.r*255.-128.)/32., x=(r.g*255.-128.)/20., aa=max(fwidth(p.x),fwidth(p.y))*.6+.04; if(e<-2.) return base;
-  vec3 bas=via(vec2((p.x*.8571673+p.y*.5150381)/3.14,(p.y*.8571673-p.x*.5150381)/1.89),0.), cal=via(vec2(p.x*.8573+p.y*.5149,p.y*.8573-p.x*.5149)/2.55,1.); float w=via(p/10.37,2.).g;
+  vec3 r=texture2D(fRuas,q).rgb; float e=(r.r*255.-128.)/32., x=(r.g*255.-128.)/20., aa=max(fwidth(p.x),fwidth(p.y))*.6+.04; vec2 dx=dFdx(p), dy=dFdy(p); if(e<-2.) return base;
+  mat2 gA=mat2(.8571673/3.14,-.5150381/1.89,.5150381/3.14,.8571673/1.89), gB=mat2(.8573,-.5149,.5149,.8573)/2.55;
+  vec3 bas=via(gA*p,0.,gA*dx,gA*dy), cal=via(gB*p,1.,gB*dx,gB*dy); float w=via(p/10.37,2.,dx/10.37,dy/10.37).g;
   float mancha=clamp((w-.23)*1.42,-.36,.3), gasto=clamp(.72+(bas.g-.135)*2.38+(w-.22)*.52,0.,1.), bd=.75*(1.-smoothstep(.25,1.1,e)), rim=smoothstep(.17,.62,bd);
   vec3 s=bas*(1.-.35*bd); s=mix(s,mix(cal*.63,s,.39),rim*.64);
   float ambar=(1.-smoothstep(.1-aa*.3,.1+aa,abs(x)))*smoothstep(.18,.27,r.b)*(1.-smoothstep(.55,.68,r.b))*min(1.,.2/aa);
@@ -107,7 +119,7 @@ export function realce(m, tipo) {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMundo;' + (casa ? 'varying vec3 vNorM; varying vec2 vSel;' : ''))
       .replace('#include <project_vertex>', '#include <project_vertex>\nvMundo=(modelMatrix*vec4(transformed,1.)).xyz;' + (casa ? 'vNorM=mat3(modelMatrix)*normal; vSel=uv;' : ''));
-    let f = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vMundo; uniform sampler2D fSombra, fSombraL; uniform highp sampler2DArray tCor, tRelevo;${casa ? 'varying vec3 vNorM; varying vec2 vSel;' : ''}${FOTO}${RUIDO}${casa ? '' : RUAS}`)
+    let f = sh.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vMundo; uniform sampler2D fSombra, fSombraL; uniform highp sampler2DArray tCor, tRelevo;${casa ? 'varying vec3 vNorM; varying vec2 vSel;' : ''}${FOTO}${casa ? FOTO_G : ''}${RUIDO}${casa ? '' : RUAS}`)
       .replace(casa ? '#include <color_fragment>' : '#include <map_fragment>', casa ? CASA : CORPO[tipo]);
     if (casa) f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rugoso;')
       .replace('#include <normal_fragment_maps>', 'normal=normalize((viewMatrix*vec4(nReal,0.)).xyz); if(dot(nM,cameraPosition-vMundo)<0.) normal=-normal;');

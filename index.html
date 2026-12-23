@@ -9,15 +9,31 @@
 <body>
 <canvas id="cena" tabindex="0" aria-label="Maquete 3D do Tourmaline Tower"></canvas>
 <div id="rotulos" aria-hidden="true"></div>
-<header><strong>Tourmaline Tower</strong><span>Porto Belo, Santa Catarina</span></header>
-<aside id="painel"></aside>
-<article id="ficha" hidden></article>
-<nav id="modos" aria-label="Modos da maquete">
-  <button data-modo="predio" aria-pressed="true">Prédio</button><button data-modo="sol">Sol</button>
-  <button data-modo="andares">Andares</button><button data-modo="unidades">Unidades</button>
-</nav>
-<div id="vista" hidden><div id="salas"></div><p></p><button class="sair">Voltar à maquete</button></div>
-<div id="carga"><strong>Tourmaline Tower</strong><i><b></b></i><span>Carregando o prédio</span></div>
+<header id="titulo" aria-hidden="true"><strong>Tourmaline Tower</strong><span>Porto Belo, Santa Catarina</span></header>
+<aside id="lateral" aria-label="Opções da maquete">
+  <header><strong>Tourmaline Tower</strong><span>Porto Belo, Santa Catarina</span></header>
+  <nav id="modos" aria-label="Conteúdo da maquete">
+    <button data-modo="predio" aria-pressed="true">Ângulos</button><button data-modo="sol">Sol</button>
+    <button data-modo="andares">Andares</button><button data-modo="info" aria-label="Informações">Info</button>
+  </nav>
+  <div id="painel"></div>
+</aside>
+<button id="menu" aria-controls="lateral" aria-expanded="false" aria-label="Abrir opções"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle class="a" cx="16" cy="8" r="2.6"/><circle class="a" cx="8" cy="16" r="2.6"/><path class="f" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+<button id="sair" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Sair da planta</button>
+<div id="vista" hidden><div id="salas"></div><button class="sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Voltar à maquete</button></div>
+<div id="carga" role="status" aria-label="A Amaan apresenta: Tourmaline Tower, um empreendimento da Coleção Leggado">
+  <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="ouro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="60"><stop stop-color="#f0c991"/><stop offset=".5" stop-color="#caa063"/><stop offset="1" stop-color="#af8951"/></linearGradient></defs></svg>
+  <div class="grande" aria-hidden="true"><div><svg viewBox="0 0 256 256"><g class="aneis"><circle cx="128" cy="128" r="14.6"/><circle cx="128" cy="128" r="36.2"/><circle cx="128" cy="128" r="59"/><circle cx="128" cy="128" r="81.8"/><circle cx="128" cy="128" r="103.8"/><circle cx="128" cy="128" r="126"/></g><path d="M128 128A122 122 0 0 1 252.5 128.0A122 122 0 0 1 128 128Z"/><path d="M128 128A122 122 0 0 1 190.2 235.8A122 122 0 0 1 128 128Z"/><path d="M128 128A122 122 0 0 1 65.8 235.8A122 122 0 0 1 128 128Z"/><path d="M128 128A122 122 0 0 1 3.5 128.0A122 122 0 0 1 128 128Z"/><path d="M128 128A122 122 0 0 1 65.7 20.2A122 122 0 0 1 128 128Z"/><path d="M128 128A122 122 0 0 1 190.2 20.2A122 122 0 0 1 128 128Z"/></svg></div></div>
+  <div class="marca" aria-hidden="true">
+    <div class="flor"><svg class="anel" style="--i:0" viewBox="0 0 256 256"><circle cx="128" cy="128" r="14.6"/></svg><svg class="anel" style="--i:1" viewBox="0 0 256 256"><circle cx="128" cy="128" r="36.2"/></svg><svg class="anel" style="--i:2" viewBox="0 0 256 256"><circle cx="128" cy="128" r="59"/></svg><svg class="anel" style="--i:3" viewBox="0 0 256 256"><circle cx="128" cy="128" r="81.8"/></svg><svg class="anel" style="--i:4" viewBox="0 0 256 256"><circle cx="128" cy="128" r="103.8"/></svg><svg class="anel" style="--i:5" viewBox="0 0 256 256"><circle cx="128" cy="128" r="126"/></svg><svg class="petala" style="--i:0" viewBox="0 0 256 256"><path d="M128 128A122 122 0 0 1 252.5 128.0A122 122 0 0 1 128 128Z"/></svg><svg class="petala" style="--i:1" viewBox="0 0 256 256"><path d="M128 128A122 122 0 0 1 190.2 235.8A122 122 0 0 1 128 128Z"/></svg><svg class="petala" style="--i:2" viewBox="0 0 256 256"><path d="M128 128A122 122 0 0 1 65.8 235.8A122 122 0 0 1 128 128Z"/></svg><svg class="petala" style="--i:3" viewBox="0 0 256 256"><path d="M128 128A122 122 0 0 1 3.5 128.0A122 122 0 0 1 128 128Z"/></svg><svg class="petala" style="--i:4" viewBox="0 0 256 256"><path d="M128 128A122 122 0 0 1 65.7 20.2A122 122 0 0 1 128 128Z"/></svg><svg class="petala" style="--i:5" viewBox="0 0 256 256"><path d="M128 128A122 122 0 0 1 190.2 20.2A122 122 0 0 1 128 128Z"/></svg></div>
+    <div><div class="nome"><img src="/marca/amaan.png" width="1410" height="352" alt=""></div><p class="apresenta">apresenta</p></div>
+  </div>
+  <div class="titulo" aria-hidden="true">
+    <h1><span><b>Tourmaline</b></span><span><b style="--i:1">Tower</b></span></h1>
+    <p>um empreendimento da <em>Coleção Leggado</em></p>
+  </div>
+  <div class="espera"><span>Carregando a maquete</span><output>0%</output><i><b></b></i></div>
+</div>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

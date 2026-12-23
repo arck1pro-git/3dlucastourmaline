@@ -1,8 +1,10 @@
 // Carros, caminhoes e lanchas nos lugares em que aparecem na foto do drone (ferramentas/carros.mjs), em instancias por modelo.
 import * as THREE from 'three';
+import { aliviar, repartir } from './leve.js';
 
 export async function estacionar(leitor, base, cena) {
   const [g, lista] = await Promise.all([leitor.loadAsync(`${base}modelos/carros.glb`), fetch(`${base}modelos/carros.json`).then((r) => r.json())]);
+  await aliviar(`${base}modelos/carros.lod`, g.scene);
   g.scene.updateMatrixWorld(true); const grupo = new THREE.Group(); grupo.name = 'carros';
   const X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), m = new THREE.Matrix4(), cor = new THREE.Color();
   g.scene.traverse((o) => {
@@ -15,7 +17,7 @@ export async function estacionar(leitor, base, cena) {
       m.makeBasis(X, Y, Z).scale(new THREE.Vector3(esc, esc, esc)).setPosition(x, y, z).multiply(o.matrixWorld);
       inst.setMatrixAt(i, m); inst.setColorAt(i, cor.setHex(tom));
     });
-    inst.computeBoundingSphere(); grupo.add(inst);
+    inst.computeBoundingSphere(); if (o.userData.niveis) repartir(inst, o.userData.niveis, grupo, o.scale.x); else grupo.add(inst);
   });
   // sombra de contato: a sombra do sol nao alcanca o vao entre o pneu e o chao
   const t = document.createElement('canvas'); t.width = 64; t.height = 128; const c = t.getContext('2d'); c.filter = 'blur(7px)'; c.fillStyle = '#000'; c.fillRect(13, 13, 38, 102);
